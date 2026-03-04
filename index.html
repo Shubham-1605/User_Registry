@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Form Validation in JavaScript</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box">
+            <header class="signup-header">
+                <h1>Signup</h1>
+                <button class="view-users-btn" onclick="openModal()">
+                    👥 View Registered Users
+                </button>
+            </header>
+            <main class="signup-body">
+                <form action="#" autocomplete="false">
+                    <p>
+                        <label for="name">First  Name</label>
+                        <input type="text" placeholder="Type FirstName" id="name" />
+                        <span id="nameError"></span>
+                    </p>
+                    <p>
+                        <label for="surname">Last Name</label>
+                        <input type="text" placeholder="Type LastName " id="Lastname" />
+                        <span id="lastnameerror"></span>
+                    </p>
+                    <p>
+                        <label for="date">Date of Birth</label>
+                        <input type="date"  id="dob" />
+                        <span id="doberror"></span>
+                    </p>
+                    <p>
+                        <label for="gender">Gender</label>
+                        <div class="gender-group">
+                            <label><input type="radio" name="gender" value="male"> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                        </div>
+                        <span id="gendererror"></span>
+                    </p>
+                    <p>
+                        <label for="email">Email</label>
+                        <input type="email" placeholder="xyz@gmail.com" id="email" />
+                        <span id="emailError"></span>
+                    </p>
+                    <p>
+                        <label for="phone">Phone no.</label>
+                        <input type="number" placeholder="Enter 10 digit number" id="phonenumber" />
+                        <span id="numbererror"></span>
+                    </p>
+                    <p>
+                        <label for="password">Password</label>
+                        <input type="text" placeholder="at least 8 characters" id="password" />
+                        <span id="passError"></span>
+                    </p>
+                    <p>
+                        <label for="password">Confirm Password</label>
+                        <input type="text" placeholder="Enter password again" id="confirmpassword" />
+                        <span id="confirmpasserror"></span>
+                    </p>
+                    <p>
+                        <input type="submit" value="Create Account" id="submitBtn" />
+                    </p>
+                </form>
+            </main>
+            <footer class="signup-footer">
+                <p>Already have an account? <a href="">Login</a></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Submitted Details Section -->
+    <div class="container2" id="details-section" style="display:none;">
+        <div class="details-box">
+            <div class="details-header">
+                <h2>✅ Registration Successful!</h2>
+                <p>Your details have been saved successfully.</p>
+            </div>
+            <div class="details-card" id="details-card">
+                <!-- details will be injected here by JS -->
+            </div>
+            <button class="new-btn" onclick="registerAnother()">➕ Register Another</button>
+
+            <!-- All Records Table -->
+            <div class="all-records" id="all-records-section">
+                <h3>📋 All Registered Users</h3>
+                <div class="table-wrapper">
+                    <table id="records-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>DOB</th>
+                                <th>Gender</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Overlay -->
+    <div id="users-modal" class="modal-overlay" style="display:none;" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>👥 Registered Users</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modal-body">
+                <!-- users injected here -->
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="script.js"></script>
+</html>
